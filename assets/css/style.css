@@ -19,6 +19,8 @@
   --space-md: 22px;
   --space-lg: 30px;
   --space-xl: 108px;
+
+  --nav-height: 80px;
 }
 
 *,
@@ -44,6 +46,7 @@ body {
 a {
   color: var(--on-surface);
   text-decoration: none;
+  transition: color 0.18s ease;
 }
 
 a:hover {
@@ -63,9 +66,10 @@ a:hover {
 
 .nav__inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: var(--space-sm) var(--space-md);
   padding: var(--space-md) 0;
 }
 
@@ -95,7 +99,30 @@ a:hover {
 
 /* Hero */
 .hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - var(--nav-height));
   padding: var(--space-xl) 0;
+}
+
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 20px 30px;
+  --mask-x: 50%;
+  --mask-y: 100%;
+  -webkit-mask-image: radial-gradient(ellipse 30% 25% at var(--mask-x) var(--mask-y), #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 30% 25% at var(--mask-x) var(--mask-y), #000 40%, transparent 100%);
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .eyebrow {
@@ -103,18 +130,22 @@ a:hover {
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--secondary);
+  color: var(--muted);
   margin: 0 0 var(--space-md);
 }
 
 .hero__title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(3rem, 15vw, 17.5rem);
+  font-size: clamp(3rem, 15vw, 13.5rem);
   line-height: 1.02;
   letter-spacing: -0.06em;
   margin: 0;
   text-transform: uppercase;
+}
+
+.accent-dot {
+  color: var(--primary);
 }
 
 .hero__lead {
@@ -145,6 +176,7 @@ a:hover {
   border: 1px solid transparent;
   border-radius: 0;
   cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .btn--primary {
@@ -160,12 +192,17 @@ a:hover {
 .btn--secondary {
   background: transparent;
   color: var(--on-surface);
-  border-color: var(--border);
+  border-color: var(--muted);
 }
 
 .btn--secondary:hover {
   color: var(--primary);
   border-color: var(--primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 /* Sections */
@@ -320,5 +357,48 @@ a:hover {
 
   .nav__links {
     gap: var(--space-md);
+  }
+}
+
+/* Motion */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.hero__line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero__line > span {
+  display: block;
+  transform: translateY(100%);
+  animation: hero-rise 0.7s ease-out forwards;
+}
+
+.hero__line:nth-child(2) > span {
+  animation-delay: 0.12s;
+}
+
+@keyframes hero-rise {
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .hero__line > span {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
